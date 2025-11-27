@@ -1,0 +1,214 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sylvia's Business</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background: #f3e9dc; /* light cream brown */
+        }
+
+        header {
+            background: linear-gradient(to right, #4b2e15, #7a4e21, #a56b37);
+            color: #fff;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        header h1 {
+            font-size: 40px;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 50px;
+            color: #4b2e15;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .product {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(75, 46, 21, 0.2);
+            border: 2px solid #d2b48c; /* tan border */
+            transition: 0.3s ease-in-out;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(75, 46, 21, 0.3);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .product h3 {
+            color: #5d3a1a;
+        }
+
+        .product p {
+            color: #7a4e21;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #7a4e21; /* warm brown */
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #4b2e15;
+        }
+
+        form {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid #d2b48c;
+            box-shadow: 0 4px 10px rgba(75, 46, 21, 0.1);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #b8895a;
+            background: #fdf7f0;
+        }
+
+        button {
+            background: #4b2e15;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background: #7a4e21;
+        }
+
+        footer {
+            background: #4b2e15;
+            color: white;
+            padding: 20px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MochaHub</h1>
+    <p style="font-size: 18px;">Your trusted place for quality products & promotions</p>
+</header>
+
+<div class="container">
+
+    <h2>Our Top Products</h2>
+
+    <div class="products">
+
+        <!-- PRODUCT 1 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/300" alt="Product">
+            <h3>Product Name 1</h3>
+            <p>Write a short description of what you’re promoting.</p>
+            <a class="btn" href="https://your-link.com">View Offer</a>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/300" alt="Product">
+            <h3>Product Name 2</h3>
+            <p>Highlight why this product is valuable.</p>
+            <a class="btn" href="https://your-link.com">View Offer</a>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/300" alt="Product">
+            <h3>Product Name 3</h3>
+            <p>Perfect for promoting beauty, fashion, tech, etc.</p>
+            <a class="btn" href="https://your-link.com">View Offer</a>
+        </div>
+
+    </div>
+
+    <h2>Contact Us</h2>
+
+    <form id="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+
+</div>
+
+<footer>
+    © 2025 Sylvia's Business Hub — All Rights Reserved
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+<script>
+    (function(){
+        emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        emailjs.send("YOUR_EMAILJS_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            message: document.getElementById("message").value
+        }).then(function() {
+            alert("Message sent successfully!");
+        }, function(error) {
+            alert("Failed to send message.");
+        });
+    });
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
